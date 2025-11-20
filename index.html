@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="calculator small">
+                <div class="top-row">
+                    <input type="text" id="inputbox" placeholder="0" readonly aria-label="Calculator display">
+                    <div class="theme-switch">
+                        <input id="theme-toggle" type="checkbox" />
+                        <label for="theme-toggle" aria-hidden="true"><span class="sun">☀️</span><span class="moon">🌙</span></label>
+                    </div>
+                </div>
+
+                <div class="history-row">
+                    <div class="history" id="history" aria-live="polite"></div>
+                    <button id="clear-history" class="small-btn" aria-label="Clear history">Clear</button>
+                </div>
+
+                <div class="keys" id="keys">
+                    <button class="btn operator" data-action="clear">AC</button>
+                    <button class="btn operator" data-action="del">DEL</button>
+                    <button class="btn" data-value="(">(</button>
+                    <button class="btn" data-value=")">)</button>
+
+                    <button class="btn" data-value="7">7</button>
+                    <button class="btn" data-value="8">8</button>
+                    <button class="btn" data-value="9">9</button>
+                    <button class="btn operator" data-value="/">÷</button>
+
+                    <button class="btn" data-value="4">4</button>
+                    <button class="btn" data-value="5">5</button>
+                    <button class="btn" data-value="6">6</button>
+                    <button class="btn operator" data-value="*">×</button>
+
+                    <button class="btn" data-value="1">1</button>
+                    <button class="btn" data-value="2">2</button>
+                    <button class="btn" data-value="3">3</button>
+                    <button class="btn operator" data-value="-">−</button>
+
+                    <button class="btn" data-value="+">+</button>
+                    <button class="btn" data-value="0">0</button>
+                    <button class="btn" data-value=".">.</button>
+                    <button class="btn equalBin" data-action="equals">=</button>
+                </div>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>

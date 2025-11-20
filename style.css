@@ -1,0 +1,117 @@
+:root {
+    --bg: #121212;
+    --panel: #1e1e1e;
+    --btn: #2b2b2b;
+    --accent: #ff9800;
+    --accent-eq: #4caf50;
+    --text: #ffffff;
+}
+
+:root[data-theme='light'] {
+    --bg: #f4f4f4;
+    --panel: #ffffff;
+    --btn: #efefef;
+    --accent: #ff9800;
+    --accent-eq: #4caf50;
+    --text: #111111;
+}
+
+body {
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: var(--text);
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.calculator.small {
+    background: var(--panel);
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    width: 220px; /* small width */
+}
+.top-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.history {
+    min-height: 28px;
+    color: var(--text);
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.history-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.small-btn { background: transparent; border: 1px solid rgba(255,255,255,0.12); color: var(--text); padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+.small-btn:hover { opacity: 0.95; }
+
+.history ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 110px;
+    overflow: auto;
+}
+.history li {
+    padding: 2px 0;
+    font-size: 0.9rem;
+    opacity: 0.95;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+.calculator.small .btn {
+    width: 100%;
+    height: 40px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--btn);
+    color: var(--text);
+    cursor: pointer;
+}
+#inputbox {
+    height: 40px;
+    font-size: 1rem;
+    text-align: right;
+    border: none;
+    border-radius: 6px;
+    padding: 6px;
+    background: transparent;
+    color: var(--text);
+}
+.theme-switch { position: relative; width: 56px; height: 28px; }
+.theme-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.theme-switch label { display: block; width: 56px; height: 28px; background: var(--btn); border-radius: 16px; cursor: pointer; position: relative; }
+.theme-switch label .sun, .theme-switch label .moon { position: absolute; top: 4px; font-size: 16px; }
+.theme-switch label .sun { left: 6px; }
+.theme-switch label .moon { right: 6px; }
+.theme-switch label::after { content: ''; position: absolute; width: 22px; height: 22px; background: var(--panel); border-radius: 50%; top: 3px; left: 3px; transition: left 0.2s ease; }
+.theme-switch input:checked + label::after { left: 31px; }
+.btn.operator {
+    background: var(--accent);
+    color: #fff;
+}
+.equalBin {
+    background: var(--accent-eq);
+    color: #fff;
+}
+.btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 420px) {
+    .calculator { width: 94%; padding: 12px; }
+    .btn { height: 46px; font-size: 1rem; }
+    #inputbox { height: 48px; font-size: 1.2rem; }
+}
